@@ -3,7 +3,7 @@
 ## Visão geral
 
 - Repositório: `clone-tabnews-ia` — implementação do https://tabnews.com.br para o https://curso.dev, utilizando agentes de IA.
-- Estado atual do código: landing page **Estarelly — The Medieval Atelier** construída com Next.js (App Router). O nome do pacote é `estarelly-site`.
+- Estado atual do código: página inicial “Em Construção” do TabNews, construída com Next.js (App Router). O nome do pacote é `estarelly-site`.
 
 ## Stack
 
@@ -18,15 +18,10 @@
 ## Convenções e decisões observadas
 
 - Idioma principal da interface/conteúdo: português brasileiro (`pt-BR`).
-- Priorizar HTML semântico e acessibilidade: skip link, rótulos/atributos ARIA, elementos decorativos com `aria-hidden` quando aplicável.
+- Priorizar HTML semântico e acessibilidade.
 - Usar componentes cliente apenas quando houver interatividade de navegador; caso contrário, manter componentes/server files simples.
-- Manter mudanças alinhadas ao estilo visual e estrutural existente em `app/`.
+- Dados externos exibidos na página devem vir de fontes oficiais quando houver API pública disponível.
 - Evitar mudanças não relacionadas ao pedido; o repositório pode conter trabalho em andamento.
-
-## Pontos de atenção conhecidos
-
-- Há placeholders de conteúdo na landing page: cartões de coleção usam placeholders gráficos e canais de contato aguardam links/endereços oficiais antes de publicação.
-- Ao alterar conteúdo ou estrutura, preservar a consistência com a proposta visual “The Medieval Atelier” já estabelecida, salvo pedido explícito.
 
 ## Como trabalhar neste repositório
 

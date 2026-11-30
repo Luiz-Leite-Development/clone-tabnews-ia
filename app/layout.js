@@ -1,9 +1,9 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Estarelly — The Medieval Atelier',
+  title: 'TabNews — Em construção',
   description:
-    'Estarelly — moda, poesia e imaginação em um universo de inspiração medieval.',
+    'Estamos reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto.',
 }
 
 export default function RootLayout({ children }) {
