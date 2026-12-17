@@ -1,24 +1,46 @@
 import Confetti from './confetti'
+import { Suspense } from 'react'
 
-async function getPublishedContentsTotal() {
+async function PublishedContentsTotal() {
+  let totalContents = null
+
   try {
     const response = await fetch(
       'https://www.tabnews.com.br/api/v1/contents?per_page=1&strategy=new&page=1',
-      { cache: 'no-store' }
+      { next: { revalidate: 300 } }
     )
 
-    if (!response.ok) return null
-
-    const total = response.headers.get('x-pagination-total-rows')
-    return total ? Number(total) : null
+    if (response.ok) {
+      const total = response.headers.get('x-pagination-total-rows')
+      const parsedTotal = total === null ? NaN : Number(total)
+      totalContents = Number.isFinite(parsedTotal) ? parsedTotal : null
+    }
   } catch {
-    return null
+    // Mantém o conteúdo principal disponível se a API estiver fora do ar.
   }
+
+  return (
+    <p className="count" aria-live="polite">
+      <span className="count-label">Total de conteúdos publicados no TabNews</span>
+      <strong className="count-value">
+        {typeof totalContents === 'number'
+          ? totalContents.toLocaleString('pt-BR')
+          : 'Indisponível no momento'}
+      </strong>
+    </p>
+  )
 }
 
-export default async function Home() {
-  const totalContents = await getPublishedContentsTotal()
+function ContentsCountFallback() {
+  return (
+    <p className="count" aria-live="polite">
+      <span className="count-label">Total de conteúdos publicados no TabNews</span>
+      <strong className="count-value">Carregando…</strong>
+    </p>
+  )
+}
 
+export default function Home() {
   return (
     <main className="page">
       <Confetti />
@@ -31,14 +53,9 @@ export default async function Home() {
           com valor concreto
         </p>
 
-        <p className="count" aria-live="polite">
-          <span className="count-label">Total de conteúdos publicados no TabNews</span>
-          <strong className="count-value">
-            {typeof totalContents === 'number'
-              ? totalContents.toLocaleString('pt-BR')
-              : 'Indisponível no momento'}
-          </strong>
-        </p>
+        <Suspense fallback={<ContentsCountFallback />}>
+          <PublishedContentsTotal />
+        </Suspense>
 
         <a
           className="link"
