@@ -7,7 +7,9 @@ export default function Confetti() {
   const [ConfettiCanvas, setConfettiCanvas] = useState(null)
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
     if (reducedMotion) return
 
     const updateSize = () => {
@@ -20,8 +22,8 @@ export default function Confetti() {
     let cancelled = false
     const timer = window.setTimeout(async () => {
       try {
-        const module = await import('react-confetti')
-        if (!cancelled) setConfettiCanvas(() => module.default)
+        const confettiModule = await import('react-confetti')
+        if (!cancelled) setConfettiCanvas(() => confettiModule.default)
       } catch {
         // O efeito é decorativo; a página continua funcional sem ele.
       }

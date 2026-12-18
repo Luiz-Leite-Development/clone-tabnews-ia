@@ -7,7 +7,7 @@ async function PublishedContentsTotal() {
   try {
     const response = await fetch(
       'https://www.tabnews.com.br/api/v1/contents?per_page=1&strategy=new&page=1',
-      { next: { revalidate: 300 } }
+      { next: { revalidate: 300 } },
     )
 
     if (response.ok) {
@@ -21,7 +21,9 @@ async function PublishedContentsTotal() {
 
   return (
     <p className="count" aria-live="polite">
-      <span className="count-label">Total de conteúdos publicados no TabNews</span>
+      <span className="count-label">
+        Total de conteúdos publicados no TabNews
+      </span>
       <strong className="count-value">
         {typeof totalContents === 'number'
           ? totalContents.toLocaleString('pt-BR')
@@ -34,7 +36,9 @@ async function PublishedContentsTotal() {
 function ContentsCountFallback() {
   return (
     <p className="count" aria-live="polite">
-      <span className="count-label">Total de conteúdos publicados no TabNews</span>
+      <span className="count-label">
+        Total de conteúdos publicados no TabNews
+      </span>
       <strong className="count-value">Carregando…</strong>
     </p>
   )
@@ -49,8 +53,8 @@ export default function Home() {
         <h1 id="titulo">TabNews em reconstrução</h1>
         <p className="message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
-          internet para quem trabalha com tecnologia e precisa consumir conteúdos
-          com valor concreto
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto
         </p>
 
         <Suspense fallback={<ContentsCountFallback />}>
