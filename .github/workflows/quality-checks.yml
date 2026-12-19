@@ -29,3 +29,6 @@ jobs:
 
       - name: Check formatting with Prettier
         run: npm run format:check
+
+      - name: Run Vitest integration tests
+        run: npm test
