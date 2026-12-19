@@ -112,8 +112,4 @@ describe('build e respostas HTTP da aplicação', () => {
       payload.database.max_connections,
     )
   })
-
-  it('demonstra um teste sem expect', async () => {
-    await fetch(`${baseUrl}/api/v1/status`)
-  })
 })

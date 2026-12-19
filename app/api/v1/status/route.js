@@ -15,9 +15,6 @@ export async function GET() {
 
   return Response.json({
     datetime: new Date().toISOString(),
-    database: {
-      ...rows[0],
-      version: 'PostgreSQL 18.0 (intentionally incorrect)',
-    },
+    database: rows[0],
   })
 }
