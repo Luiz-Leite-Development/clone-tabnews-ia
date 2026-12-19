@@ -49,7 +49,7 @@ export default function Home() {
     <main className="page">
       <Confetti />
       <section className="card" aria-labelledby="titulo">
-        <p className="eyebrow">Falha intencional na home</p>
+        <p className="eyebrow">Em construção</p>
         <h1 id="titulo">TabNews em reconstrução</h1>
         <p className="message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
