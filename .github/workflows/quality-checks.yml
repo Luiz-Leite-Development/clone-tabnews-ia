@@ -50,6 +50,22 @@ jobs:
   vitest:
     name: Vitest
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: tabnews
+          POSTGRES_PASSWORD: tabnews
+          POSTGRES_DB: tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tabnews -d tabnews"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://tabnews:tabnews@localhost:5432/tabnews
 
     steps:
       - name: Check out repository

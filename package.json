@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "19.2.3",
     "react-confetti": "^6.4.0",
     "react-dom": "19.2.3"
@@ -28,6 +29,7 @@
   "devDependencies": {
     "eslint": "^9.0.0",
     "eslint-config-next": "16.2.12",
+    "eslint-plugin-vitest": "^0.5.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",

@@ -1,11 +1,24 @@
 import { execFileSync, spawn } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { once } from 'node:events'
 import net from 'node:net'
+import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const startupTimeoutMs = 30_000
 let server
 let baseUrl
+let databasePool
+
+function getDatabaseUrl() {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL
+
+  const envFile = readFileSync('.env.development', 'utf8')
+  const match = envFile.match(/^DATABASE_URL=(.+)$/m)
+  if (!match)
+    throw new Error('DATABASE_URL não definida no ambiente ou .env.development')
+  return match[1]
+}
 
 async function getAvailablePort() {
   const listener = net.createServer()
@@ -39,6 +52,9 @@ async function waitForServer(url) {
 
 describe('build e respostas HTTP da aplicação', () => {
   beforeAll(async () => {
+    const databaseUrl = getDatabaseUrl()
+    databasePool = new Pool({ connectionString: databaseUrl })
+    await databasePool.query('SELECT 1')
     execFileSync('npm', ['run', 'build'], { stdio: 'inherit' })
 
     const port = await getAvailablePort()
@@ -46,13 +62,14 @@ describe('build e respostas HTTP da aplicação', () => {
     server = spawn(
       process.execPath,
       ['node_modules/next/dist/bin/next', 'start', '-p', String(port)],
-      { stdio: 'inherit' },
+      { stdio: 'inherit', env: { ...process.env, DATABASE_URL: databaseUrl } },
     )
 
     await waitForServer(baseUrl)
   }, 180_000)
 
   afterAll(async () => {
+    await databasePool?.end()
     if (!server || server.exitCode !== null) return
 
     server.kill('SIGTERM')
@@ -75,5 +92,24 @@ describe('build e respostas HTTP da aplicação', () => {
     const response = await fetch(`${baseUrl}/endereco-que-nao-existe`)
 
     expect(response.status).toBe(404)
+  })
+
+  it('retorna a data atual e o estado real do banco de dados', async () => {
+    const response = await fetch(`${baseUrl}/api/v1/status`)
+    const payload = await response.json()
+    const { rows } = await databasePool.query(`
+      SELECT version(), current_setting('max_connections')::int AS max_connections
+    `)
+    const responseTime = new Date(payload.datetime).getTime()
+
+    expect(response.status).toBe(200)
+    expect(Number.isNaN(responseTime)).toBe(false)
+    expect(Math.abs(Date.now() - responseTime)).toBeLessThan(30_000)
+    expect(payload.database.version).toContain(rows[0].version)
+    expect(payload.database.max_connections).toBe(rows[0].max_connections)
+    expect(payload.database.opened_connections).toBeGreaterThan(0)
+    expect(payload.database.opened_connections).toBeLessThanOrEqual(
+      payload.database.max_connections,
+    )
   })
 })
