@@ -28,3 +28,4 @@
 - Leia os arquivos relevantes antes de modificar e siga os padrões já adotados.
 - Mantenha as alterações focadas no pedido.
 - Ao concluir, resuma o que mudou e informe verificações realizadas ou pendentes. Se executar comandos, relate o resultado.
+- Toda rota criada deve ter um teste E2E que acesse o servidor HTTP e os serviços reais dos quais a rota depende, incluindo o banco de dados quando aplicável. Não substitua essas dependências por mocks nesses testes.
