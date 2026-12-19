@@ -15,3 +15,5 @@ As credenciais e a `DATABASE_URL` ficam em `.env.development` (arquivo local ign
 ```sh
 docker compose --env-file .env.development down
 ```
+
+A aplicação prioriza `DATABASE_URL` quando ela está definida, como no Preview da Vercel. URLs de bancos remotos usam SSL automaticamente quando não trazem parâmetros SSL próprios; os parâmetros da URL são respeitados. Ao configurar as credenciais separadamente (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD`), defina `DATABASE_SSL=true` se o servidor exigir SSL.
